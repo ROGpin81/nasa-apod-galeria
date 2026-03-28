@@ -1,0 +1,67 @@
+<div class="container">
+  <a routerLink="/" class="btn btn-outline-light mb-4">
+    ← Volver al listado
+  </a>
+
+  @if (loading) {
+    <div class="text-center py-5 text-white">
+      <div class="spinner-border" role="status"></div>
+      <p class="mt-3 mb-0">Cargando detalle...</p>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (apod) {
+    <div class="card border-0 shadow-lg overflow-hidden">
+      <img
+        [src]="getPreviewUrl()"
+        [alt]="apod.title"
+        class="detail-image"
+      />
+
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-primary">{{ apod.date }}</span>
+          <span class="badge text-bg-dark">{{ apod.media_type }}</span>
+        </div>
+
+        <h1 class="h2 mb-3">{{ apod.title }}</h1>
+
+        @if (apod.copyright) {
+          <p class="text-muted mb-3">
+            <strong>Autor:</strong> {{ apod.copyright }}
+          </p>
+        }
+
+        <p class="lead description-text">
+          {{ apod.explanation }}
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a
+            [href]="apod.url"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            Abrir recurso original
+          </a>
+
+          @if (apod.hdurl) {
+            <a
+              [href]="apod.hdurl"
+              target="_blank"
+              class="btn btn-outline-secondary"
+            >
+              Ver versión HD
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>

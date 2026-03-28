@@ -1,0 +1,17 @@
+.hero-section {
+  background: linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+}
+
+.apod-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.apod-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.18) !important;
+}
+
+.apod-image {
+  height: 240px;
+  object-fit: cover;
+}
